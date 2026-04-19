@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cake Edit — Whimsy Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #d94f6e;
+    --pink-light: #f07090;
+    --pink-pale: #fdeef2;
+    --cream: #fdf8f3;
+    --green: #2d6a4f;
+    --gold: #c9933a;
+    --text-dark: #3a1a28;
+    --text-mid: #7a4055;
+    --text-soft: #b08090;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce8ee 0%, #fff5f0 50%, #fef9ec 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(249,180,195,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(253,220,150,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 560px; }
+
+  .badge {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+    box-shadow: 0 4px 16px rgba(217,79,110,0.3);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 12vw, 82px);
+    font-weight: 700;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 26px);
+    color: var(--pink-light);
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 42px;
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(217,79,110,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.7s 0.4s ease both;
+    margin-bottom: 16px;
+  }
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(217,79,110,0.45);
+  }
+
+  .scroll-hint {
+    font-size: 12px;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .sparkles {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sp {
+    position: absolute;
+    color: var(--gold);
+    font-size: 18px;
+    animation: twinkle 2.5s infinite;
+  }
+  .sp:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; }
+  .sp:nth-child(2) { top: 20%; right: 10%; animation-delay: 0.5s; }
+  .sp:nth-child(3) { top: 60%; left: 5%; animation-delay: 1s; }
+  .sp:nth-child(4) { bottom: 25%; right: 8%; animation-delay: 1.5s; }
+  .sp:nth-child(5) { bottom: 10%; left: 20%; animation-delay: 0.8s; }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 72px 24px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 38px);
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  /* ── EARLY BIRD ── */
+  .early-bird-section {
+    background: linear-gradient(135deg, #fff0f3, #fffaf0);
+    border-radius: 28px;
+    padding: 48px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 16px;
+    max-width: 608px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .early-bird-section::before {
+    content: '🐣';
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.06;
+    top: -10px; right: -10px;
+  }
+
+  .price-tag {
+    display: inline-block;
+    background: white;
+    border: 2px dashed var(--pink-light);
+    border-radius: 20px;
+    padding: 28px 40px;
+    margin: 20px 0;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: var(--pink);
+    line-height: 1;
+  }
+
+  .price-per {
+    font-size: 14px;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .duo-deal {
+    background: var(--pink-pale);
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pink);
+    margin-top: 16px;
+  }
+
+  .duo-deal span { color: var(--text-soft); font-weight: 400; }
+
+  /* ── DETAILS ── */
+  .details-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .detail-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(200,80,100,0.07);
+    transition: transform 0.2s;
+  }
+  .detail-card:hover { transform: translateX(4px); }
+
+  .detail-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: var(--pink-pale);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .detail-info { text-align: left; }
+  .detail-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+  .detail-info span {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  /* ── INCLUDES ── */
+  .includes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .include-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(200,80,100,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .include-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(200,80,100,0.12);
+  }
+
+  .include-icon { font-size: 28px; margin-bottom: 8px; }
+  .include-text { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+
+  /* ── VIBE ── */
+  .vibe-section { text-align: center; }
+
+  .vibe-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .pill {
+    background: white;
+    border: 1.5px solid #f5c0cc;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    box-shadow: 0 2px 8px rgba(200,80,100,0.06);
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: linear-gradient(135deg, var(--pink), #f07090);
+    border-radius: 28px;
+    padding: 48px 32px;
+    text-align: center;
+    color: white;
+    margin: 0 16px;
+    max-width: 608px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 24px);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    opacity: 0.95;
+  }
+
+  .quote-attr {
+    font-size: 13px;
+    opacity: 0.7;
+    letter-spacing: 1px;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    text-align: center;
+    padding: 72px 24px;
+    background: linear-gradient(160deg, #fce8ee 0%, #fff5f0 100%);
+  }
+
+  .final-cta .section-title { margin-bottom: 10px; }
+
+  .final-cta p {
+    color: var(--text-soft);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 48px;
+    border-radius: 50px;
+    box-shadow: 0 8px 28px rgba(217,79,110,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 20px;
+    display: block;
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(217,79,110,0.45);
+  }
+
+  .spots-warning {
+    font-size: 13px;
+    color: var(--pink);
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: white;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--pink-light);
+    margin-bottom: 10px;
+  }
+
+  .footer-links {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 2;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+  }
+
+  /* ── DIVIDER ── */
+  .wave-divider {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 8px;
+    color: var(--pink-light);
+    opacity: 0.4;
+    padding: 8px 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.3; transform: scale(0.6) rotate(20deg); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="sparkles">
+    <span class="sp">✦</span>
+    <span class="sp">✦</span>
+    <span class="sp">✦</span>
+    <span class="sp">✦</span>
+    <span class="sp">✦</span>
+  </div>
+  <div class="hero-content">
+    <div class="badge">🐣 Early Bird Magic — Limited Spots</div>
+    <div class="hero-title">The Cake Edit</div>
+    <div class="hero-sub">Frost it your way</div>
+    <p class="hero-desc">A hands-on cake decorating workshop in one of Bhubaneswar's cosiest cafés. No experience needed — just good vibes and your creative touch 🌸</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiTChpPW2Ef3vCbIj1kcc25okQtms584K9J112i5jRMPEA2A/viewform?usp=sharing&ouid=115107743174091789931" target="_blank" class="hero-cta">🎂 Book My Spot</a>
+    <div class="scroll-hint">scroll to explore ↓</div>
+  </div>
+</div>
+
+<!-- EARLY BIRD PRICE -->
+<div style="padding: 72px 0;">
+  <div class="early-bird-section reveal">
+    <div class="section-label">✨ Launch Special</div>
+    <div class="section-title" style="font-size:28px;">Early Bird Magic 🐣</div>
+    <p style="color:var(--text-soft); font-size:15px;">We're celebrating our first ever workshop with a price that makes it easy for everyone to join 💛</p>
+    <div class="price-tag">
+      <div class="price-amount">₹600</div>
+      <div class="price-per">per person</div>
+    </div>
+    <div class="duo-deal">🌸 Bring a bestie — both for <strong>₹1,200</strong> <span>(₹600 each)</span></div>
+  </div>
+</div>
+
+<!-- DETAILS -->
+<section class="reveal">
+  <div class="section-label">📍 The Details</div>
+  <div class="section-title">When & Where</div>
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">📅</div>
+      <div class="detail-info">
+        <strong>Saturday, 25th April 2026</strong>
+        <span>Mark your calendar!</span>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">⏰</div>
+      <div class="detail-info">
+        <strong>4:00 PM – 6:00 PM</strong>
+        <span>2 hours of pure creativity</span>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📍</div>
+      <div class="detail-info">
+        <strong>M.A.K Restro Cafe</strong>
+        <span>KIIT Rd, Patia, Bhubaneswar</span>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">👥</div>
+      <div class="detail-info">
+        <strong>Only 10 Spots</strong>
+        <span>Small, intimate & personal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider">· · · 🎂 · · ·</div>
+
+<!-- WHAT'S INCLUDED -->
+<section class="reveal">
+  <div class="section-label">🎁 What You Get</div>
+  <div class="section-title">Everything's on us</div>
+  <p style="color:var(--text-soft); font-size:15px; line-height:1.7;">Show up with zero prep — we've got everything you need to create something beautiful 🌸</p>
+  <div class="includes-grid">
+    <div class="include-card">
+      <div class="include-icon">🎂</div>
+      <div class="include-text">Your own Bento Cake</div>
+    </div>
+    <div class="include-card">
+      <div class="include-icon">🎨</div>
+      <div class="include-text">All Materials Provided</div>
+    </div>
+    <div class="include-card">
+      <div class="include-icon">🧁</div>
+      <div class="include-text">Frosting & Piping Tools</div>
+    </div>
+    <div class="include-card">
+      <div class="include-icon">✨</div>
+      <div class="include-text">Sprinkles & Turntable</div>
+    </div>
+    <div class="include-card">
+      <div class="include-icon">🖌️</div>
+      <div class="include-text">Brush & Decorating Kit</div>
+    </div>
+    <div class="include-card">
+      <div class="include-icon">🌸</div>
+      <div class="include-text">Good Vibes Only</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBE -->
+<section class="vibe-section reveal">
+  <div class="section-label">🌸 The Vibe</div>
+  <div class="section-title">Come as you are</div>
+  <p style="color:var(--text-soft); font-size:15px; line-height:1.7;">No art skills needed. No pressure. Just a cosy Saturday afternoon making something with your hands 🎨</p>
+  <div class="vibe-pills">
+    <div class="pill">☕ Cosy café setting</div>
+    <div class="pill">🎨 Zero experience needed</div>
+    <div class="pill">📸 Very instagrammable</div>
+    <div class="pill">🌸 Meet new people</div>
+    <div class="pill">🎂 Take your cake home</div>
+    <div class="pill">✨ Small group, big fun</div>
+  </div>
+</section>
+
+<div class="wave-divider">· · · ✦ · · ·</div>
+
+<!-- QUOTE -->
+<div style="padding: 20px 0 72px;">
+  <div class="quote-section reveal">
+    <div class="quote-text">"A day spent with friends is always a day well spent."</div>
+    <div class="quote-attr">— Winnie the Pooh 🍯 · now imagine that day had coffee and cake too ☕🎂</div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta reveal">
+  <div class="section-label">🎉 Ready?</div>
+  <div class="section-title">Frost it your way 🎂</div>
+  <p>Only 10 spots — and they're going fast 💨</p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiTChpPW2Ef3vCbIj1kcc25okQtms584K9J112i5jRMPEA2A/viewform?usp=sharing&ouid=115107743174091789931" target="_blank" class="cta-btn">🎂 Reserve My Spot Now</a>
+  <div class="spots-warning">⚡ 10 spots only · 25th April · ₹600 per person</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Whimsy Lab 🌸</div>
+  <div class="footer-links">
+    @whimsy_labs &nbsp;·&nbsp; whimsylab67@gmail.com<br>
+    <a href="tel:8093077110">8093077110</a> / <a href="tel:7077563129">7077563129</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
